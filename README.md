@@ -71,10 +71,24 @@ So weekly monitoring alone would **not** have caught the platform-wide +2.6 pp r
 - **Weekly flags cluster at season changes,** so check each one against the same weeks last year.
 - **The formula (k + 0.84) × σ_z × SE is slightly optimistic for low-return groups.** For group 45 the true figure is about 14 pp.
 
-## Answer these first (fill in before you build further)
-1. Which charter am I targeting, and why? →
-2. Which metric would show this works, and what value counts as success? →
-3. What result would make me drop my own recommendation? →
+## Three questions I answered first
+1. **Which charter am I targeting, and why?**
+   - **Returns.** This project follows its brief: a daily baseline per BT, a spike threshold, a drill-down by reason and cohort, evidence packs, and an action tracker.
+   - The team assigns charters, so the [memos](memo_thresholds.md) also cover what both charters need: explaining a finding to a category manager, and agreeing who owns each fix.
+2. **Which metric would show this works, and what value counts as success?**
+   - **The metric: alarms that lead somewhere, at a volume the team can handle.** That means the share of escalated alarms that end in a fix or a documented cause.
+   - **Proposed target:** at least half of escalated alarms, at no more than about 2 alarms per analyst a week.
+   - **Here:** with the weekday adjustment the monitor raised 16 alarms in 9 months, about 0.4 a week. Of group 4's 8 flag days:
+     - 2 traced to a single launch article;
+     - 1 was a data problem;
+     - the rest were calendar or launch-mix effects.
+     
+     That breakdown is what drove the monitor changes.
+   - **For fixes:** fixed styles should end up with lower return rates than flagged styles still waiting for a fix, measured after their return window closes.
+3. **What result would make me drop my own recommendation?**
+   - **If return reasons showed the unexplained part of the September rise was a process change** (a returns-policy, courier or warehouse issue) rather than product, I'd drop "track new styles" as the lead action.
+   - **If group 4 still flagged well above its expected count after launches were compared with like-for-like full-price stock,** then "the monitor misreads launch mix" is wrong and group 4 has a real problem.
+   - **If i1001165's colour-1111 returns turned out to be mostly size-related,** it's a fit issue, not an image or quality one.
 
 ## Files
 | File | What it is |
