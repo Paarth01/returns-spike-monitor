@@ -97,11 +97,16 @@ So weekly monitoring alone would **not** have caught the platform-wide +2.6 pp r
 | `sql/01_clean.sql` | Data-quality rules. Each rule logs how many rows it touched (`dq_log`). |
 | `sql/02_monitor.sql` | Views: `v_daily`, `v_daily_monitor` (baseline + p-chart limit), `v_top_movers` (RANK + LAG), `v_weekly`. |
 | `build.py` | Raw zip → SQLite → views → Excel. |
+| `bridge_sep2015.py` | Reproduces every number in the September memo from `returns.db` and checks each one against the memo. |
 | `returns.db` | SQLite database built by the script. Not committed. |
 
 ## Rebuild
 ```powershell
 python -I build.py data/raw/orders.zip
+```
+To reproduce the September memo's numbers (takes about 45 seconds):
+```powershell
+python -I bridge_sep2015.py
 ```
 Open the workbook in Excel and it recalculates. **Rebuilding overwrites what was added by hand after the build:** the `Flags_Pivot` sheet, the `Month (yyyymm)` column in `Monitor_Daily`, and the entries in `Anomaly_Log` and `Action_Tracker`. Copy them out first. To get the raw data again:
 ```powershell

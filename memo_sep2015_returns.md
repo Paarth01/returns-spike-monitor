@@ -29,7 +29,7 @@ The remaining **0.72 pp** is carry-over styles returning more than last year's p
 \*The split between "more new styles" and "new styles returned more" depends on which month you start from: this bar ranges from 0.36 to 0.55. The table shows the average of the two. Read the two new-style bars together, as ≈1.0 pp.
 
 **Checked: no shift in mix.** None of these moved the total by changing *what was sold or who bought*:
-- product-group mix (−0.19 pp, while rates within groups rose +2.79 pp);
+- product-group mix (−0.2 pp, while rates within groups rose +2.8 pp);
 - vouchers (voucher share 8.6% → 8.3%);
 - new vs repeat customers (~0);
 - payment method (~0).
@@ -57,4 +57,4 @@ Discount depth is already inside the new-style bars, because new styles sell alm
 
 *Already done:* the weekday adjustment judges each day against that weekday's normal level (factors re-estimated yearly; Sunday 1.024, Thursday 0.993). It removed 5 of 7 Sunday alarms and surfaced 3 hidden weekday ones, taking alarms from 18 to 16. Chance alone would produce about 4 over this period, but 10 of the 16 came in one month, so plan review capacity for bursts, not the average.
 
-*Workings: Returns_Monitor.xlsx (Monitor_Daily, Sep 2015 flags) and [your analysis workbook and tab]; logged in Anomaly_Log (the Sep 2015 platform row). Group 4 drill-down: evidence_group4.md.*
+*Workings: `bridge_sep2015.py` reproduces every number in this memo from returns.db and checks each one against the memo. Alarm counts come from Returns_Monitor.xlsx (Monitor_Daily, Sep 2015 flags). Logged in Anomaly_Log (the Sep 2015 platform row). Group 4 drill-down: evidence_group4.md.*
