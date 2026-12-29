@@ -14,7 +14,7 @@
 - [Return-spike alarm: keep the limit at k = 3, and what to do when it fires](memo_thresholds.md)
 - [Evidence pack: product group 4, the most-flagged group](evidence_group4.md). Repeat flags track launch and full-price mix plus a winter season. Two product hotspots: article i1001165 in colour 1111 is returned 72.6% of the time, against 56.3% for its other colours; article i1001148 is returned 76.2% across every size and colour. A third, i1001158, is borderline and on watch.
 
-- **Weekday effect.** 7 of the monitor's first 18 alarms (Jan–Sep 2015) fell on Sundays, which normally run higher. Adjusting the baseline with a weekday factor (estimated on 2014 data) removed 5 of them and surfaced 3 hidden weekday spikes, taking alarms from 18 to 16.
+- **Weekday effect.** 7 of the monitor's first 18 alarms (Jan–Sep 2015) fell on Sundays, which normally run higher. Adjusting the baseline with a weekday factor (estimated on 2014 data) removed 5 of them and surfaced 3 weekday alarms, taking alarms from 18 to 16. All 3 new alarms are marginal: they clear their limit by 0.06 to 0.34 pp. `alarm_counts.py` reproduces this.
 - **One event, not ten problems.** 10 of the 16 alarms came in September 2015, across 6 groups. Return % rose from 50.7% of August orders to 53.3% of September orders (+2.59 pp):
   - new styles ≈ 1.0 pp;
   - the usual August → September rise, 0.61 pp;
@@ -97,16 +97,20 @@ So weekly monitoring alone would **not** have caught the platform-wide +2.6 pp r
 | `sql/01_clean.sql` | Data-quality rules. Each rule logs how many rows it touched (`dq_log`). |
 | `sql/02_monitor.sql` | Views: `v_daily`, `v_daily_monitor` (baseline + p-chart limit), `v_top_movers` (RANK + LAG), `v_weekly`. |
 | `build.py` | Raw zip → SQLite → views → Excel. |
-| `bridge_sep2015.py` | Reproduces every number in the September memo from `returns.db` and checks each one against the memo. |
+| `bridge_sep2015.py` | Reproduces the September memo's breakdown and mix figures from `returns.db` and checks each one against the memo. |
+| `alarm_counts.py` | Reproduces the daily-alarm figures in this README and both memos from `returns.db`: the Excel flag rules recomputed in Python, the k table, and the weekday adjustment (factors, 18 → 16 alarms, 10 in September, a group-mix sensitivity). Checks each figure against the quoted value. The weekly review's figures (Monitoring cadence) are not covered. |
 | `returns.db` | SQLite database built by the script. Not committed. |
 
 ## Rebuild
 ```powershell
 python -I build.py data/raw/orders.zip
 ```
-To reproduce the September memo's numbers (takes about 45 seconds):
+To reproduce the September memo's breakdown (takes about 45 seconds) and the daily-alarm figures (about 10 seconds):
 ```powershell
 python -I bridge_sep2015.py
+```
+```powershell
+python -I alarm_counts.py
 ```
 Open the workbook in Excel and it recalculates. **Rebuilding overwrites what was added by hand after the build:** the `Flags_Pivot` sheet, the `Month (yyyymm)` column in `Monitor_Daily`, and the entries in `Anomaly_Log` and `Action_Tracker`. Copy them out first. To get the raw data again:
 ```powershell
@@ -151,7 +155,7 @@ All thresholds are blue input cells on `Params`, each with its reason. Three of 
 - **Different market:** European retailer, 2014-15, about 52% return rate. Use relative effects, not levels.
 - **Missing dimensions:** no brand, no return reason, no pincode, no warehouse.
 - **No return lag:** this data cannot show it. In a live system, yesterday's orders have barely started coming back, so recent days look healthy unless each cohort is compared with the baseline *at the same age*. Tier B adds a labelled synthetic module for this.
-- **Weekday effect not removed:** platform return % runs about 1.8 pp higher on Sundays than on Thursdays. Some flags may be weekday artefacts rather than spikes (see task 3).
+- **Weekday effect not removed in the workbook:** platform return % runs about 1.8 pp higher on Sundays than on Thursdays, and the workbook's flags ignore it. `alarm_counts.py` applies the weekday adjustment (18 → 16 alarms); building it into the workbook is a Tier B item.
 - **Baseline contamination:** the baseline still includes earlier flagged days, so a long spike slightly inflates its own baseline. Excluding flagged days is a Tier B item.
 - **σ_z for small groups:** it is estimated mostly from low-volume days where z is coarse. Those groups can't be flagged daily anyway.
 - **Partial weeks:** the first and last weeks in `Weekly` are incomplete. Leave them out of week-on-week comparisons.
@@ -161,7 +165,7 @@ All thresholds are blue input cells on `Params`, each with its reason. Three of 
 ## Your work (left to you on purpose: you will be asked to explain it live)
 - [x] **1. Mix vs rate.** In `Weekly`, take the 2-3 biggest week-on-week platform moves and split each into a mix effect `SUMPRODUCT(Δshare, old rate)` and a rate effect `SUMPRODUCT(new share, Δrate)`. Re-check with the other week's weights. *Done month-on-month for Aug → Sep 2015 (by group, new vs carry-over styles, zero-price items, cohort, payment, vouchers), with both base months checked. The week-on-week version was not done.*
 - [x] **2. Read `Params` → "Rise caught ~80%".** *Done: see [Monitoring cadence](#monitoring-cadence-task-2).* Which groups can be monitored daily, and which need weekly or article-level monitoring?
-- [x] **3. Weekday check.** Does each big flag survive against the *same weekday's* baseline (for example, the previous 8 Sundays)? Start with the two group-3 Sunday flags.
+- [x] **3. Weekday check.** Does each big flag survive against the *same weekday's* baseline (for example, the previous 8 Sundays)? Start with the two group-3 Sunday flags. *The weekday-factor version that the memos use is reproduced by `alarm_counts.py`.*
 - [x] **4. One worked root-cause analysis** on the largest flag that survives step 3: group → article → size → payment code → new vs repeat customer. Log it in `Anomaly_Log`, then write a 1-page evidence page with the interim fix and the structural fix. *Reframed: the September flags turned out to be one platform-wide event, so the analysis was done at platform level (see the [memo](memo_sep2015_returns.md)). The article and size drill-down was then done for group 4, the most-flagged group: [evidence_group4.md](evidence_group4.md). Entries are logged in `Anomaly_Log` and `Action_Tracker`.*
 - [x] **5. Pivot.** Build a pivot of flags by group and month yourself (a must-show Excel skill). *Done: the `Flags_Pivot` sheet counts the built-in Laney flags by order month (rows) and group (columns), 24 flags in total (18 in 2015). It was added in Excel after the build, so **running `build.py` again removes it**. To recreate it (about 2 minutes):*
   1. Click any cell in `Monitor_Daily`, then Insert → PivotTable → New worksheet.

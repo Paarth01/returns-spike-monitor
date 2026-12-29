@@ -56,4 +56,4 @@
 - **Escalate** to the Returns/CX lead for a platform event, an excess cost above an agreed weekly amount, or a fix past its due date.
 - **Re-tune k every quarter.** If most alarms close without action, raise it. If a monthly review finds a rise the alarm missed, lower it.
 
-*Workings: Returns_Monitor.xlsx (`Params`, `Flag_Counts`, `Flags_Pivot`); README sections Monitoring cadence and Findings; memo_sep2015_returns.md.*
+*Workings: Returns_Monitor.xlsx (`Params`, `Flag_Counts`, `Flags_Pivot`); `alarm_counts.py` reproduces the table's alarm counts and one-day figures (not the week-long column); README sections Monitoring cadence and Findings; memo_sep2015_returns.md.*
