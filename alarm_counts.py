@@ -22,7 +22,7 @@ from math import erf, sqrt
 from pathlib import Path
 
 DB = Path(__file__).resolve().parent / "returns.db"
-con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+con = sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True)  # as_uri escapes #, ? and % in folder names
 
 K, MIN_UNITS, MIN_EXCESS, MIN_MR, CAL_END = 3, 50, 10, 20, "2014-12-31"  # Params defaults
 DAY = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
