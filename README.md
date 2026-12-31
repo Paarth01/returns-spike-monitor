@@ -4,6 +4,8 @@ A daily alarm rule for return rates by product group that keeps alarm volume low
 
 **[Live dashboard](https://paarth01.github.io/returns-spike-monitor/dashboard.html)** · [Memo: September 2015](memo_sep2015_returns.md) · [Excel workbook](Returns_Monitor.xlsx) · [Memo: alarm threshold](memo_thresholds.md) · [Evidence pack: group 4](evidence_group4.md)
 
+[![Screenshot of the dashboard: "16 alarms, not 51." in large type on a yellow ground, a black settings band with the sensitivity k slider, a sign showing 10 of the 16 alarms came in September 2015, and the top of the alarm board](docs/dashboard.png)](https://paarth01.github.io/returns-spike-monitor/dashboard.html)
+
 ## In one minute
 
 - **The question:** If return spikes in one business type (BT) are only noticed at the monthly review, what daily rule catches a real spike early without flooding category managers with alarms, and how does each alarm get traced to a cause and an owner? (This dataset's product groups stand in for BTs.)
