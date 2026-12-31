@@ -202,3 +202,6 @@ All thresholds are blue input cells on `Params`, each with its reason. Three of 
 - p-chart: [NIST e-Handbook 6.3.3.2](https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc332.htm)
 - Laney p′: described in Minitab's documentation. Find and read Laney's original paper before citing it.
 - Regression to the mean: [Barnett et al. 2005](https://academic.oup.com/ije/article/34/1/215/638499)
+
+## Licence
+Code and documents in this repository are under the MIT licence ([LICENSE](LICENSE)). It does not cover the Data Mining Cup 2016 order data, which is not redistributed here: the raw zip and `returns.db` are git-ignored, and `Returns_Monitor.xlsx` and `dashboard.html` hold only aggregates derived from it (totals per product group by day or week), not order lines.
