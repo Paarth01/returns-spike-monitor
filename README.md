@@ -8,6 +8,8 @@
 > - Source used: [ISU-DMC/dmc2016](https://github.com/ISU-DMC/dmc2016) (data dictionary: `task/features.pdf`). Mirror: [Kaggle](https://www.kaggle.com/datasets/oscarm524/predicting-returns-of-discounted-articles-sales).
 > - **This is not Myntra data.** `productGroup` stands in for BT.
 
+**Interactive dashboard:** open [`dashboard.html`](dashboard.html) in a browser; it works offline. Move the sensitivity k, the noise correction, the weekday adjustment and the minimums, and every alarm is recomputed in the page from the daily data. At the memo's settings it shows the 16 alarms and checks 49 figures against this README and the memos; other settings are illustrations.
+
 ## Findings
 **Memos:**
 - [September 2015: 10 return alarms, one platform-wide rise, four changes to the monitor](memo_sep2015_returns.md)
@@ -99,6 +101,9 @@ So weekly monitoring alone would **not** have caught the platform-wide +2.6 pp r
 | `build.py` | Raw zip → SQLite → views → Excel. |
 | `bridge_sep2015.py` | Reproduces the September memo's breakdown and mix figures from `returns.db` and checks each one against the memo. |
 | `alarm_counts.py` | Reproduces the daily-alarm figures in this README and both memos from `returns.db`: the Excel flag rules recomputed in Python, the k table, and the weekday adjustment (factors, 18 → 16 alarms, 10 in September, a group-mix sensitivity). Checks each figure against the quoted value. The weekly review's figures (Monitoring cadence) are not covered. |
+| `dashboard.html` | Interactive dashboard in one file, with no network requests. It embeds each group's daily units and returned units (the same series as `Monitor_Daily` A–D, no order lines) and recomputes the alarm rule in the browser. |
+| `dashboard_build.py` | Writes the dashboard's data block from `returns.db`, after checking that its copy of the rule reproduces the `alarm_counts.py` figures. `--fixtures` also writes `checks/fixtures.json`. |
+| `checks/dashboard_parity.js` | Compares the page's rule with the Python rule on 70 settings. Needs only Node. |
 | `returns.db` | SQLite database built by the script. Not committed. |
 
 ## Rebuild
@@ -111,6 +116,13 @@ python -I bridge_sep2015.py
 ```
 ```powershell
 python -I alarm_counts.py
+```
+To rebuild the dashboard's data and check the page against the Python rule:
+```powershell
+python -I dashboard_build.py --fixtures
+```
+```powershell
+node checks/dashboard_parity.js
 ```
 Open the workbook in Excel and it recalculates. **Rebuilding overwrites what was added by hand after the build:** the `Flags_Pivot` sheet, the `Month (yyyymm)` column in `Monitor_Daily`, and the entries in `Anomaly_Log` and `Action_Tracker`. Copy them out first. To get the raw data again:
 ```powershell
