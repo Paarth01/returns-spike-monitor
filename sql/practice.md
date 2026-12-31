@@ -286,6 +286,7 @@ FROM ranked WHERE dr <= 3 AND month IN ('2015-08', '2015-09') ORDER BY month, dr
 ---
 
 ## Moving to PostgreSQL / MySQL
+
 | SQLite (here) | PostgreSQL | MySQL 8 |
 |---|---|---|
 | `substr(order_date,1,7)` | `to_char(order_date,'YYYY-MM')` or `date_trunc('month', order_date)` | `DATE_FORMAT(order_date,'%Y-%m')` |

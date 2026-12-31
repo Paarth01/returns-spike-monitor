@@ -8,7 +8,7 @@
 > - Source used: [ISU-DMC/dmc2016](https://github.com/ISU-DMC/dmc2016) (data dictionary: `task/features.pdf`). Mirror: [Kaggle](https://www.kaggle.com/datasets/oscarm524/predicting-returns-of-discounted-articles-sales).
 > - **This is not Myntra data.** `productGroup` stands in for BT.
 
-**Interactive dashboard:** open [`dashboard.html`](dashboard.html) in a browser; it works offline. Move the sensitivity k, the noise correction, the weekday adjustment and the minimums, and every alarm is recomputed in the page from the daily data. At the memo's settings it shows the 16 alarms and checks 49 figures against this README and the memos; other settings are illustrations.
+**Interactive dashboard:** [open it live on GitHub Pages](https://paarth01.github.io/returns-spike-monitor/dashboard.html), or download [`dashboard.html`](dashboard.html) and open it locally; it works offline. Move the sensitivity k, the noise correction, the weekday adjustment and the minimums, and every alarm is recomputed in the page from the daily data. At the memo's settings it shows the 16 alarms and checks 49 figures against this README and the memos; other settings are illustrations.
 
 ## Findings
 **Memos:**
@@ -93,6 +93,7 @@ So weekly monitoring alone would **not** have caught the platform-wide +2.6 pp r
    - **If i1001165's colour-1111 returns turned out to be mostly size-related,** it's a fit issue, not an image or quality one.
 
 ## Files
+
 | File | What it is |
 |---|---|
 | `Returns_Monitor.xlsx` | **The front door.** `Today`, `Platform_Daily`, `Params`, `Flag_Counts` and `Monitor_Daily` columns E–U are live formulas over the daily data in `Monitor_Daily` A–D. `Weekly` and `DQ_Log` are static exports from SQL. Start at `Today`, then `Params`. |
@@ -131,6 +132,7 @@ New-Item -ItemType Directory -Force data/raw; Invoke-WebRequest https://raw.gith
 Query the database with any SQLite client (for example, DB Browser for SQLite). The SQL is standard and ports to PostgreSQL almost unchanged.
 
 ## Metric dictionary
+
 | Metric | Definition | Why this way |
 |---|---|---|
 | Return % | returned units ÷ units ordered, by **order date** and product group | DMC has no return date, so every return is attributed to its order date. Every cohort here is fully mature, which a live system never is (see Limitations). |
